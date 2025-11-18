@@ -1,0 +1,35 @@
+
+{% extends 'pizza/base.html' %}
+{% block 'body' %}
+<div class="container">
+{% load widget_tweaks %}
+    <h1><h1>Order Page</h1>
+<h2>{{ note }}</h2>
+<form action="{% url 'order' %}" method="post">
+    {% csrf_token %}
+    {% for field in pizzaform %}
+    <div class="form-group">
+       {{ field.errors }}
+       {{ field.label_tag }}
+       {% render_field field class='form-control' %}
+    </div>
+    {% endfor %}
+    <br><br>
+    <input type="submit" value="Order Pizza">
+</form>
+
+
+<br><br>
+<form action="{% url 'pizzas' %}" method="get">
+    {{ multiple_pizza_form }}
+
+    <input type="submit" value="Order Pizzas">
+</form></h1>
+</div>
+
+{% endblock %}
+
+
+
+
+
